@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Home {%endblock%}
+{% block content %}
+<div class="row justify-content-center">
+  {% if user_apps|length == 0%}
+  <div class="col-md-6">
+    <div class="h-100 p-5 bg-light border rounded-3">
+      <p>No Applications registered with you.</p>
+    </div>
+  </div>
+  {%else%}
+  {% for app in user_apps %}
+  <div class="col-md-6">
+    <div class="h-100 p-5 bg-light border rounded-3">
+      <h2>{{app.application.name}}</h2>
+      <p>{{app.application.description}}</p>
+      <a class="btn btn-outline-secondary" href="{{app.application.get_absolute_url}}">View Application</a>
+    </div>
+  </div>
+  {% endfor %}
+  {%endif%}
+</div>
+
+{% endblock content %}
