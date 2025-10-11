@@ -36,7 +36,7 @@ class LogoutView(View):
 
 class DashboardView(LoginRequiredMixin, View):
     template_name = 'dashboard/home.html'
-    login_url = 'accounts:login'  # Redirect to login if not authenticated
+    login_url = 'accounts:login'
 
     def get(self, request):
         user_apps = UserApplication.objects.filter(user=request.user)

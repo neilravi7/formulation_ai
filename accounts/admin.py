@@ -6,7 +6,7 @@ from .models import User
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
     model = User
-    list_display = ('email', 'username', 'is_staff', 'is_superuser', 'is_active')
+    list_display = ('id', 'email', 'username', 'is_staff', 'is_superuser', 'is_active')
     list_filter = ('is_staff', 'is_superuser', 'is_active')
     ordering = ('email',)
     search_fields = ('email', 'username')
