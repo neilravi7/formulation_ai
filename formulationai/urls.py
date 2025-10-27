@@ -22,6 +22,8 @@ urlpatterns = [
     path('', include('accounts.urls')),
     path('', include('applications.urls')),
     path('', include('formula_reader.urls')),
+    path('', include('market_price_reader.urls')),
+
 
 ]
 

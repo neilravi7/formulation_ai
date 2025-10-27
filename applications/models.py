@@ -17,16 +17,25 @@ class Application(models.Model):
 
     class Meta:
         db_table = 'application'
+        ordering = ['name']
 
     def __str__(self):
         return self.name
 
     def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.name)
+        # Check if application name slug is changed otherwise leave it as is.
+        # Auto Generated slug.
+        new_slug = slugify(self.name)
+        if not self.slug or self.slug != new_slug:
+            self.slug = new_slug
+
+        # Auto generated entry_url_name only once.
         if not self.entry_url_name:
             self.entry_url_name = f'{self.slug.replace("-", "_")}:overview'
-            super().save(*args, **kwargs)
+        
+        # Always call parent save to persist all fields
+        super().save(*args, **kwargs)
 
     def get_absolute_url(self):
+        """Return the URL to this application's detail view."""
         return reverse('applications:details', kwargs={'slug': self.slug})
